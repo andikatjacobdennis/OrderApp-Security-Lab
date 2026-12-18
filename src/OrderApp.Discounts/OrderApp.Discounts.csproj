@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- Package details: the version comes from the pipeline. -->
+  <PropertyGroup>
+    <PackageId>OrderApp.Discounts</PackageId>
+    <Authors>OrderApp team</Authors>
+    <Description>The price rules for an OrderApp order.</Description>
+  </PropertyGroup>
+
+</Project>

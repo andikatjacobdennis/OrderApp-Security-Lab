@@ -1,0 +1,4 @@
+Order 1001
+Total before discount: 100
+Discount: 10%
+Total: 90
