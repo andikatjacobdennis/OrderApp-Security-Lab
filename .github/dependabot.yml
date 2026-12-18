@@ -1,0 +1,16 @@
+# Dependabot version updates: once a week, open pull requests for newer versions.
+# (Security updates are turned on in Settings, and do not need this file.)
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      all-nuget:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
