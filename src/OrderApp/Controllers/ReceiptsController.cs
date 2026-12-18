@@ -11,12 +11,11 @@ public class ReceiptsController : ControllerBase
     private static readonly string Folder = Path.Combine(AppContext.BaseDirectory, "receipts");
 
     // GET /receipts?name=1001.txt returns that receipt.
-    // Planted for the security video: the name comes straight from the address.
     [HttpGet]
     public IActionResult Get([FromQuery] string name)
     {
-        string path = Path.Combine(Folder, name);
-        if (!System.IO.File.Exists(path))
+        string? path = ReceiptPath(name);
+        if (path is null || !System.IO.File.Exists(path))
         {
             return NotFound();
         }
@@ -27,12 +26,25 @@ public class ReceiptsController : ControllerBase
     [HttpGet("json")]
     public IActionResult GetJson([FromQuery] string name)
     {
-        string path = Path.Combine(Folder, name);
-        if (!System.IO.File.Exists(path))
+        string? path = ReceiptPath(name);
+        if (path is null || !System.IO.File.Exists(path))
         {
             return NotFound();
         }
         var receipt = new { Name = name, Lines = System.IO.File.ReadAllLines(path) };
         return Content(JsonConvert.SerializeObject(receipt), "application/json");
+    }
+
+    // Only a plain file name is allowed, and the full path must stay inside the receipts folder.
+    // "1001.txt" is fine. "../appsettings.json" and "C:\Windows\win.ini" return null.
+    private static string? ReceiptPath(string name)
+    {
+        string fileName = Path.GetFileName(name);
+        if (string.IsNullOrWhiteSpace(fileName) || fileName != name)
+        {
+            return null;
+        }
+        string fullPath = Path.GetFullPath(Path.Combine(Folder, fileName));
+        return fullPath.StartsWith(Folder + Path.DirectorySeparatorChar, StringComparison.Ordinal) ? fullPath : null;
     }
 }
